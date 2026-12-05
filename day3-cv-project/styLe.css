@@ -1,0 +1,159 @@
+body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    color: #222;
+    margin: 0;
+    padding: 30px 15px;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid #006351;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+header img {
+    border-radius: 50%;
+    border: 3px solid #006351;
+    object-fit: cover;
+}
+
+header h1 {
+    margin: 10px 0 0;
+    color: #006362;
+}
+
+.subtitle {
+    color: #555;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #006351;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+h2 {
+    color: #006351;
+    border-right: 4px solid #006351;
+    padding-right: 10px;
+}
+
+.date {
+    color: #777;
+    font-size: 14px;
+}
+
+.contact-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.contact-table th, .contact-table td {
+    text-align: right;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #777;
+    font-size: 14px;
+}
+/* تصميم شارات المهارات باستخدام نموذج الصندوق */
+.skills-list {
+    list-style: none;
+    padding: 0;
+}
+
+.skills-list li {
+    display: inline-block;
+    background-color: #e6f2ef;
+    color: #006351;
+    border: 1px solid #006351;
+    padding: 6px 16px;
+    margin: 5px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* تصميم بطاقات الخبرات والمشاريع */
+.item {
+    background-color: #f9fbfb;
+    border: 1px solid #e1e8e6;
+    border-right: 4px solid #006351;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.item h3 {
+    margin: 0 0 5px;
+    color: #004d3f;
+}
+/* ترتيب شريط التنقل باستخدام Flexbox */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+nav a {
+    background-color: #006351;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin: 0;
+}
+
+nav a:hover {
+    background-color: #004d3f;
+    text-decoration: none;
+}
+
+/* وضع بطاقات المشاريع جنبًا إلى جنب باستخدام Flexbox */
+.projects-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.projects-grid .item {
+    flex: 1;
+    margin-bottom: 0;
+}
+/* التجاوب مع شاشات الجوال (Media Queries) */
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .projects-grid {
+        flex-direction: column;
+    }
+}
