@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر النخبة | تسوق أحدث المنتجات</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Cairo', Tahoma, sans-serif; background-color: #f8fafc; color: #1e293b; }
+        nav {
+            background-color: #0f172a;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+        .logo { font-size: 22px; font-weight: 700; color: #38bdf8; }
+        .cart-badge {
+            background-color: #059669;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .hero h1 { font-size: 32px; margin-bottom: 10px; }
+        .hero p { color: #cbd5e1; margin-bottom: 20px; }
+        .shipping-alert {
+            background-color: #fef3c7;
+            color: #92400e;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            border-bottom: 1px solid #fde68a;
+        }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .product-icon { font-size: 50px; margin-bottom: 15px; }
+        .product-card h3 { margin-bottom: 8px; color: #0f172a; }
+        .price { color: #059669; font-size: 20px; font-weight: bold; margin: 12px 0; }
+        button {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background-color: #1d4ed8; }
+        .reset-btn {
+            background-color: #ef4444;
+            width: auto;
+            padding: 6px 12px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">متجر النخبة</div>
+        <div>
+            <span class="cart-badge" id="cartStatus">السلة: 0 منتجات | الإجمالي: 0 ريال</span>
+            <button class="reset-btn" onclick="resetCart()">إفراغ</button>
+        </div>
+    </nav>
+
+    <div class="shipping-alert" id="shippingMsg">
+        أضف منتجات بقيمة 500 ريال أو أكثر للحصول على شحن مجاني!
+    </div>
+
+    <header class="hero">
+        <h1>تشكيلة النخبة العصرية 2026</h1>
+        <p>أفضل المنتجات التقنية والعطور الفاخرة بأسعار تنافسية وتوصيل سريع</p>
+    </header>
+
+    <main class="container">
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-icon">⌚</div>
+                <h3>ساعة ذكية الترا</h3>
+                <p>شاشة AMOLED مقاومة للماء مع بطارية تدوم 10 أيام</p>
+                <div class="price">499 ريال</div>
+                <button onclick="addToCart(499)">أضف إلى السلة</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🎧</div>
+                <h3>سماعة عازلة للضوضاء</h3>
+                <p>صوت نقي بتقنية Bluetooth 5.3 وعزل ضوضاء نشط</p>
+                <div class="price">349 ريال</div>
+                <button onclick="addToCart(349)">أضف إلى السلة</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🧴</div>
+                <h3>عطر عود ملكي فاخر</h3>
+                <p>تركيبة شرقية فواحة تدوم طويلاً (100 مل)</p>
+                <div class="price">275 ريال</div>
+                <button onclick="addToCart(275)">أضف إلى السلة</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let count = 0;
+        let total = 0;
+
+        function addToCart(price) {
+            count++;
+            total += price;
+            updateDisplay();
+        }
+
+        function resetCart() {
+            count = 0;
+            total = 0;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('cartStatus').textContent = 'السلة: ' + count + ' منتجات | الإجمالي: ' + total + ' ريال';
+            const alertBox = document.getElementById('shippingMsg');
+            if (total >= 500) {
+                alertBox.style.backgroundColor = '#dcfce7';
+                alertBox.style.color = '#166534';
+                alertBox.textContent = '🎉 مبروك! حصلت على شحن مجاني لطلبك!';
+            } else {
+                alertBox.style.backgroundColor = '#fef3c7';
+                alertBox.style.color = '#92400e';
+                alertBox.textContent = 'أضف منتجات بقيمة ' + (500 - total) + ' ريال إضافية للحصول على شحن مجاني!';
+            }
+        }
+    </script>
+
+</body>
+</html>
