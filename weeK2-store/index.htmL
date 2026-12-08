@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر النخبة | أجهزة وعطور فاخرة</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي الثابت -->
+    <header class="navbar">
+        <div class="logo">متجر النخبة</div>
+        <nav>
+            <a href="#products">المنتجات</a>
+            <span class="cart-box">
+                السلة: <strong id="cartCount">0</strong> | الإجمالي: <strong id="cartTotal">0</strong> ريال
+                <span id="shippingMsg" class="shipping-tag">(أضف 500 ريال للشحن المجاني)</span>
+            </span>
+            <button onclick="resetCart()" class="btn-reset">إفراغ السلة</button>
+        </nav>
+    </header>
+
+    <!-- القسم الترحيبي (Hero Section) -->
+    <section class="hero">
+        <h1>اكتشف أحدث التقنيات والعطور الفاخرة</h1>
+        <p>توصيل سريع لجميع مدن المملكة مع خيارات تقسيط ميسّرة بدون فوائد.</p>
+        <a href="#products" class="btn-primary">تسوّق الآن</a>
+    </section>
+
+    <!-- شبكة المنتجات باستخدام CSS Grid -->
+    <main id="products" class="container">
+        <h2 class="section-title">أحدث المنتجات المميزة</h2>
+        
+        <div class="products-grid">
+            <!-- المنتج 1 -->
+            <div class="product-card">
+                <div class="badge">الأكثر مبيعاً</div>
+                <h3>ساعة ذكية برو الترا</h3>
+                <p class="desc">شاشة AMOLED عالية الوضوح مع بطارية تدوم 10 أيام ومقاومة للماء.</p>
+                <div class="price">499 ريال</div>
+                <button onclick="addToCart(499)">أضف إلى السلة</button>
+            </div>
+
+            <!-- المنتج 2 -->
+            <div class="product-card">
+                <div class="badge">جديد</div>
+                <h3>سماعة لاسلكية عازلة للضوضاء</h3>
+                <p class="desc">صوت نقي محيطي مع شحن سريع وعلبة شحن أنيقة.</p>
+                <div class="price">349 ريال</div>
+                <button onclick="addToCart(349)">أضف إلى السلة</button>
+            </div>
+
+            <!-- المنتج 3 -->
+            <div class="product-card">
+                <div class="badge">خصم 20%</div>
+                <h3>عطر عود ملكي فاخر</h3>
+                <p class="desc">تركيبة شرقية ثابتة تدوم طويلاً مناسبة للمناسبات الخاصة.</p>
+                <div class="price">275 ريال</div>
+                <button onclick="addToCart(275)">أضف إلى السلة</button>
+            </div>
+
+            <!-- المنتج 4 -->
+            <div class="product-card">
+                <div class="badge">عرض خاص</div>
+                <h3>شاحن متنقل 20,000 مللي أمبير</h3>
+                <p class="desc">شحن فائق السرعة بتقنية PD يدعم شحن جهازين في وقت واحد.</p>
+                <div class="price">189 ريال</div>
+                <button onclick="addToCart(189)">أضف إلى السلة</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer id="contact">
+        <p>متجر النخبة للتجارة الإلكترونية &copy; 2026 - الرياض، المملكة العربية السعودية</p>
+    </footer>
+
+    <!-- كود JavaScript الذكي مع الشروط ودالة الإفراغ -->
+    <script>
+        let count = 0;
+        let total = 0;
+
+        function addToCart(price) {
+            count = count + 1;
+            total = total + price;
+
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartTotal').textContent = total;
+
+            const shippingMsg = document.getElementById('shippingMsg');
+            if (total >= 500) {
+                shippingMsg.textContent = "🎉 مبروك! شحن مجاني";
+                shippingMsg.style.color = "#fde047";
+            } else {
+                let remaining = 500 - total;
+                shippingMsg.textContent = `(متبقي ${remaining} ريال للشحن المجاني)`;
+            }
+        }
+
+        function resetCart() {
+            count = 0;
+            total = 0;
+            document.getElementById('cartCount').textContent = 0;
+            document.getElementById('cartTotal').textContent = 0;
+            document.getElementById('shippingMsg').textContent = "(أضف 500 ريال للشحن المجاني)";
+            document.getElementById('shippingMsg').style.color = "white";
+        }
+    </script>
+
+</body>
+</html>
