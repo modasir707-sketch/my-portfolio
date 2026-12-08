@@ -6,7 +6,7 @@
     <title>مدثر إبراهيم | مطور واجهات مواقع ويب (Front-End)</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
         body {
             font-family: 'Cairo', Tahoma, sans-serif;
             background-color: #f8fafc;
@@ -28,11 +28,11 @@
             margin-bottom: 15px;
         }
         header h1 { font-size: 32px; margin-bottom: 8px; }
-        header p { color: #cbd5e1; font-size: 18px; max-width: 600px; margin: 0 auto 20px; }
+        header p { color: #cbd5e1; font-size: 18px; max-width: 650px; margin: 0 auto 20px; }
         .nav-links a {
             color: white;
             text-decoration: none;
-            background-color: rgba(255,255,255,0.1);
+            background-color: rgba(255,255,255,0.12);
             padding: 8px 18px;
             border-radius: 20px;
             margin: 5px;
@@ -88,6 +88,24 @@
         }
         .btn-view:hover { background-color: #1d4ed8; }
 
+        .cv-box {
+            background: white;
+            border-radius: 14px;
+            padding: 35px;
+            margin-top: 55px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-right: 5px solid #0284c7;
+        }
+        .cv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .cv-box h4 { color: #1e3a8a; margin-bottom: 8px; font-size: 18px; }
+        .cv-box p, .cv-box li { color: #475569; font-size: 15px; }
+        .cv-box ul { padding-right: 20px; }
+
         .skills-box { text-align: center; margin-top: 50px; }
         .skills-box span {
             display: inline-block;
@@ -117,8 +135,8 @@
         <p>مطور واجهات مواقع ويب (Front-End Developer) | أبني مواقع عصرية، سريعة، ومتجاوبة مع جميع الشاشات</p>
         <div class="nav-links">
             <a href="#projects">معرض أعمالي</a>
+            <a href="#cv">السيرة الذاتية</a>
             <a href="#skills">مهاراتي</a>
-            <a href="#contact">تواصل معي</a>
         </div>
     </header>
 
@@ -127,19 +145,17 @@
             <h2 class="section-title">أبرز مشاريعي البرمجية</h2>
             <div class="projects-grid">
                 
-                <!-- المشروع الأول -->
                 <div class="project-card">
                     <div>
-                        <h3>1. موقع السيرة الذاتية المتجاوب</h3>
-                        <p>تصميم سيرة ذاتية احترافية بفصل ملفات الهيكل والتصميم وتوافق كامل مع شاشات الجوال والكمبيوتر.</p>
+                        <h3>1. السيرة الذاتية الاحترافية</h3>
+                        <p>ملف تعريفي متكامل يستعرض المهارات التقنية والخبرات العملية بتصميم متجاوب مع الجوال والكمبيوتر.</p>
                         <div class="tech-tags">
                             <span>HTML5</span><span>CSS3</span><span>Flexbox</span><span>Responsive</span>
                         </div>
                     </div>
-                    <a href="day3-cv-project/index.html" target="_blank" class="btn-view">معاينة المشروع الحي</a>
+                    <a href="#cv" class="btn-view">عرض السيرة الذاتية</a>
                 </div>
 
-                <!-- المشروع الثاني -->
                 <div class="project-card">
                     <div>
                         <h3>2. متجر النخبة الإلكتروني</h3>
@@ -148,10 +164,9 @@
                             <span>CSS Grid</span><span>JavaScript</span><span>DOM</span>
                         </div>
                     </div>
-                    <a href="week2-store/index.html" target="_blank" class="btn-view">معاينة المشروع الحي</a>
+                    <a href="store.html" target="_blank" class="btn-view">معاينة المشروع الحي</a>
                 </div>
 
-                <!-- المشروع الثالث -->
                 <div class="project-card">
                     <div>
                         <h3>3. محوّل العملات الحي (USD / SAR)</h3>
@@ -163,7 +178,6 @@
                     <a href="week3-currency-app/index.html" target="_blank" class="btn-view">معاينة المشروع الحي</a>
                 </div>
 
-                <!-- المشروع الرابع: تطبيق React -->
                 <div class="project-card">
                     <div>
                         <h3>4. متجر النخبة التفاعلي (React)</h3>
@@ -175,6 +189,26 @@
                     <a href="react-store/index.html" target="_blank" class="btn-view">معاينة التطبيق الحي</a>
                 </div>
 
+            </div>
+        </section>
+
+        <section id="cv" class="cv-box">
+            <h2 class="section-title" style="margin-bottom: 15px;">السيرة الذاتية (CV)</h2>
+            <div class="cv-grid">
+                <div>
+                    <h4>البيانات المهنية</h4>
+                    <p><strong>الاسم:</strong> مدثر إبراهيم</p>
+                    <p><strong>التخصص:</strong> مطور واجهات مواقع ويب (Front-End Developer)</p>
+                    <p><strong>الموقع:</strong> الرياض، المملكة العربية السعودية</p>
+                </div>
+                <div>
+                    <h4>ما أقدمه لأصحاب المشاريع</h4>
+                    <ul>
+                        <li>تصميم وبرمجة صفحات هبوط تسويقية عالية السرعة.</li>
+                        <li>بناء واجهات متاجر إلكترونية تفاعلية بـ React و JavaScript.</li>
+                        <li>توافق تام 100% مع شاشات الجوال ودعم اللغة العربية (RTL).</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -191,7 +225,7 @@
         </section>
     </main>
 
-    <footer id="contact">
+    <footer>
         <p>مدثر إبراهيم &copy; 2026 | الرياض، المملكة العربية السعودية</p>
     </footer>
 
