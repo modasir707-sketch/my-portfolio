@@ -2,93 +2,124 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>السيرة الذاتية | مدثر إبراهيم</title>
-    <!-- ربط ملف التصميم الخارجي -->
-     <link rel="preconnect" href="https://googleapis.com">
-<link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cairo', Tahoma, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            padding: 30px 15px;
+            line-height: 1.7;
+        }
+        .cv-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        .cv-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            padding: 40px 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .cv-header img {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 4px solid #38bdf8;
+            object-fit: cover;
+        }
+        .header-info h1 { font-size: 28px; margin-bottom: 5px; }
+        .header-info p { color: #38bdf8; font-size: 18px; font-weight: 600; }
+        .header-info span { color: #cbd5e1; font-size: 14px; display: block; margin-top: 5px; }
+
+        .cv-body {
+            padding: 35px 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .full-width { grid-column: 1 / -1; }
+        h2 {
+            color: #0f172a;
+            font-size: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        .item { margin-bottom: 15px; }
+        .item h3 { font-size: 16px; color: #1e3a8a; }
+        .item small { color: #64748b; display: block; margin-bottom: 5px; }
+
+        .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            .cv-body { grid-template-columns: 1fr; }
+            .cv-header { justify-content: center; text-align: center; }
+        }
+    </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- رأس السيرة الذاتية -->
-        <header>
-            <img src="me..jpeg" alt="صورتي الشخصية" width="120" height="120">
-            <h1>مدثر إبراهيم</h1>
-            <p class="subtitle">مطور واجهات مواقع ويب (Front-End Developer)</p>
-            <nav>
-                <a href="#summary">الملخص</a>
-                <a href="#experience">الخبرات</a>
-                <a href="#education">التعليم</a>
-                <a href="#skills">المهارات</a>
-                <a href="#contact">التواصل</a>
-            </nav>
+    <div class="cv-container">
+        <header class="cv-header">
+            <img src="../me..jpeg" alt="مدثر إبراهيم">
+            <div class="header-info">
+                <h1>مدثر إبراهيم</h1>
+                <p>مطور واجهات مواقع ويب (Front-End Developer)</p>
+                <span>📍 الرياض، المملكة العربية السعودية</span>
+            </div>
         </header>
 
-        <!-- المحتوى الرئيسي -->
-        <main>
-            <section id="summary">
-                <h2>الملخص المهني</h2>
-                <p>مطور مواقع ويب طموح متخصص في بناء واجهات مستخدم سريعة، منظمة، ومتجاوبة مع جميع الشاشات باستخدام أحدث تقنيات الويب (HTML5, CSS3, JavaScript).</p>
+        <main class="cv-body">
+            <section class="full-width">
+                <h2>نبذة مهنية</h2>
+                <p>مطور واجهات مواقع ويب شغوف ببناء مواقع وتطبيقات عصرية سريعة ومتجاوبة مع كافة الشاشات، مع التركيز على تجربة المستخدم النظيفة ودعم اللغة العربية باحترافية.</p>
             </section>
 
-            <section id="experience">
-                <h2>الخبرات العملية والمشاريع</h2>
-                <div class="projects-grid">
-                <div class="item">
-
-                    <h3>تطوير موقع تعليقات تفاعلي</h3>
-                    <span class="date">2026 - مشروع تطبيقي</span>
-                    <p>بناء نظام استقبال وعرض رسائل الزوار حيًا داخل الصفحة مع عداد تلقائي باستخدام JavaScript.</p>
-                </div>
-                <div class="item">
-                    <h3>تصميم منصة خدمات ونماذج طلبات</h3>
-                    <span class="date">2026 - مشروع تطبيقي</span>
-                    <p>إنشاء موقع متعدد الصفحات يضم جدول مقارنة الباقات ونماذج تسجيل دخول وطلب خدمات مع التحقق من البيانات.</p>
-                </div>
-                </div>
-            </section>
-
-            <section id="education">
-                <h2>التعليم والشهادات</h2>
-                <ul>
-                    <li><strong>مسار تطوير واجهات الويب (Front-End):</strong> تدريب عملي مكثف على بناء وتصميم المواقع.</li>
-                    <li><strong>دورات البرمجة التفاعلية:</strong> منصة سطر التعليمية - أكاديمية طويق.</li>
-                </ul>
-            </section>
-
-            <section id="skills">
+            <section>
                 <h2>المهارات التقنية</h2>
-                <ul class="skills-list">
-                    <li>HTML5 & Semantic Web</li>
-                    <li>CSS3 & Responsive Design</li>
-                    <li>JavaScript (DOM)</li>
-                    <li>VS Code & Live Server</li>
-                </ul>
+                <div class="skills-list">
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">Flexbox & Grid</span>
+                    <span class="skill-tag">Responsive Design</span>
+                    <span class="skill-tag">JavaScript (ES6+)</span>
+                    <span class="skill-tag">React & Vite</span>
+                    <span class="skill-tag">Fetch API</span>
+                    <span class="skill-tag">Git & GitHub</span>
+                </div>
             </section>
 
-            <section id="contact">
-                <h2>بيانات التواصل</h2>
-                <table class="contact-table">
-                    <tr>
-                        <th>البريد الإلكتروني:</th>
-                        <td>mudathir@example.com</td>
-                    </tr>
-                    <tr>
-                        <th>الموقع:</th>
-                        <td>الرياض، المملكة العربية السعودية</td>
-                    </tr>
-                    <tr>
-                        <th>حالة العمل:</th>
-                        <td>متاح لمشاريع العمل الحر</td>
-                    </tr>
-                </table>
+            <section>
+                <h2>أبرز المشاريع المنفذة</h2>
+                <div class="item">
+                    <h3>متجر النخبة التفاعلي (React)</h3>
+                    <small>تطبيق ويب متكامل مع بحث فوري وسلة مشتريات</small>
+                </div>
+                <div class="item">
+                    <h3>محوّل العملات الحي (Fetch API)</h3>
+                    <small>ربط مباشر بواجهة برمجة أسعار الصرف اللحظية</small>
+                </div>
             </section>
         </main>
-
-        <footer>
-            <p>تم التطوير بواسطة مدثر إبراهيم &copy; 2026</p>
-        </footer>
     </div>
 
 </body>
