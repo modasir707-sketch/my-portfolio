@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادات الرعاية المتميزة | طب الأسنان والتجميل</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Cairo', Tahoma, sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.7; }
+        nav {
+            background-color: #ffffff;
+            padding: 15px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand { font-size: 22px; font-weight: 700; color: #0284c7; }
+        .nav-btn {
+            background-color: #0284c7;
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0369a1 0%, #0f172a 100%);
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+        .hero h1 { font-size: 34px; margin-bottom: 12px; }
+        .hero p { color: #e0f2fe; font-size: 18px; max-width: 650px; margin: 0 auto 25px; }
+        .cta-btn {
+            background-color: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .container { max-width: 1050px; margin: 50px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 26px; color: #0f172a; margin-bottom: 30px; }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-bottom: 4px solid #0284c7;
+        }
+        .service-icon { font-size: 42px; margin-bottom: 12px; }
+        .booking-box {
+            background: white;
+            max-width: 600px;
+            margin: 60px auto 20px;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        button[type="submit"] {
+            width: 100%;
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .confirm-msg {
+            display: none;
+            margin-top: 15px;
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        footer { background-color: #0f172a; color: #94a3b8; text-align: center; padding: 20px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand">🏥 عيادات الرعاية المتميزة</div>
+        <a href="#booking" class="nav-btn">احجز موعدك الآن</a>
+    </nav>
+
+    <header class="hero">
+        <h1>ابتسامتك وصحتك بأيدٍ أمينة</h1>
+        <p>نقدم أحدث تقنيات طب وتجميل الأسنان والجلدية تحت إشراف نخبة من الأطباء الاستشاريين في الرياض</p>
+        <a href="#booking" class="cta-btn">احجز استشارتك الفورية</a>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">خدماتنا الطبية</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🦷</div>
+                <h3>زراعة وتقويم الأسنان</h3>
+                <p>أحدث تقنيات التقويم الشفاف والزراعة الفورية بدون ألم.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>تبييض وتجميل الابتسامة</h3>
+                <p>ابتسامة هوليود وتبييض الليزر في جلسة واحدة وبنتائج مضمونة.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🩺</div>
+                <h3>العناية بالبشرة والليزر</h3>
+                <p>جلسات نضارة البشرة وإزالة الشعر بأحدث الأجهزة العالمية.</p>
+            </div>
+        </div>
+
+        <section id="booking" class="booking-box">
+            <h2 class="section-title" style="margin-bottom: 20px;">نموذج حجز موعد سريع</h2>
+            <form onsubmit="confirmBooking(event)">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="patientName" placeholder="أدخل اسمك الكريم" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الجوال</label>
+                    <input type="tel" id="patientPhone" placeholder="05xxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>العيادة المطلوبة</label>
+                    <select id="clinicDept">
+                        <option>عيادة تقويم وزراعة الأسنان</option>
+                        <option>عيادة تجميل وتبييض الأسنان</option>
+                        <option>عيادة الجلدية والليزر</option>
+                    </select>
+                </div>
+                <button type="submit">تأكيد طلب الحجز</button>
+            </form>
+            <div class="confirm-msg" id="confirmBox"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>عيادات الرعاية المتميزة &copy; 2026 | الرياض - طريق الملك فهد</p>
+    </footer>
+
+    <script>
+        function confirmBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('patientName').value;
+            const dept = document.getElementById('clinicDept').value;
+            const box = document.getElementById('confirmBox');
+            box.style.display = 'block';
+            box.textContent = '✅ شكرًا لك أستاذ ' + name + '! تم استلام طلب حجزك في (' + dept + ') وسنتواصل معك خلال دقائق.';
+        }
+    </script>
+
+</body>
+</html>
